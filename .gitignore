@@ -1,25 +1,36 @@
-user_data/
-user_data_instacart/
-user_data_ubereats/
-user_data_doordash/
 
-venv/
-py_venv/
+!.env.example
+!.env.local.example
+# Browser automation profiles (Nova Act / Chrome user data)
+# Editor
+# Node / Next.js
+# OS
+# Python
+# Secrets
+**/Code Cache/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+.idea/
+.next/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.vscode/
+Thumbs.db
 __pycache__/
 _pycache_/
-__pycache__/
-__pycache__/
-.env
-.venv/
-.pytest_cache/
-.ruff_cache/
-.vscode/
-.idea/
-.pytest_cache/
-.ruff_cache/
-.vscode/
-.idea/
+build/
+node_modules/
+out/
+py_venv/
 python_cache/
 python_venv/
-
 runtime/
+user_data/
+user_data_*/
+user_data_doordash/
+user_data_instacart/
+user_data_ubereats/
+venv/

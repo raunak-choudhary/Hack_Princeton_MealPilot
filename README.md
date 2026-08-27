@@ -29,11 +29,11 @@ An intelligent grocery comparison platform that helps you find the **best prices
 
 ### Architecture Overview
 
-**Frontend (Next.js)** → **Backend API (FastAPI)** → **Automation Agents (Selenium)** → **E-commerce Platforms**
+**Frontend (Next.js)** → **Backend API (FastAPI)** → **Automation Agents (Amazon Nova Act)** → **E-commerce Platforms**
 
 1. **User Interface Layer**: React/Next.js frontend with beautiful MealPilot branding
 2. **API Layer**: FastAPI backend handling requests and orchestrating operations
-3. **Automation Layer**: Selenium-based agents for platform-specific interactions
+3. **Automation Layer**: Amazon Nova Act browser agents for platform-specific sign-in, search, cart editing, and cart inspection
 4. **Data Processing Layer**: Gemini AI for recipe parsing, Knot API for order formatting
 5. **Storage Layer**: Supabase for user data, orders, and statistics
 
@@ -91,6 +91,59 @@ Choose the best deal and save on your grocery shopping!
 - Detailed receipts with itemized pricing
 - Order status tracking
 - Receipt image generation (Phase 3)
+
+---
+
+---
+
+## 🚀 Running Locally
+
+**Backend**
+
+```bash
+cd backend
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+pip install nova-act
+```
+
+`nova-act` is imported by the agents but is not listed in `requirements.txt`, so install it separately as shown.
+
+Copy the environment template and fill in your own credentials:
+
+```bash
+cp .env.example .env
+```
+
+You will need a `NOVA_ACT_API_KEY`, a Gemini API key, and Supabase project credentials.
+
+```bash
+uvicorn app.main:app --reload
+```
+
+**Frontend**
+
+```bash
+cd frontend
+cp .env.local.example .env.local
+npm install
+npm run dev
+```
+
+The client runs at `http://localhost:3000`.
+
+---
+
+## 👥 Team
+
+Built at HackPrinceton, November 2025, by four students.
+
+- **Rohan Gore**
+- **Devarshi Mehta**
+- **Sarthak Sonawane**
+- **Raunak Choudhary**
+
+The repository's commit history is preserved in full, so individual authorship of each change is visible in `git log`. The application code was written primarily by Rohan Gore, with contributions from Devarshi Mehta and Sarthak Sonawane.
 
 ---
 
